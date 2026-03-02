@@ -1,0 +1,995 @@
+/*ESTILO TIMELINE/DASHBOARD DINÁMICO */
+
+/* ========== LAYOUT PRINCIPAL ========== */
+.adminLayout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--bg-light) 0%, #E8F0F2 100%);
+}
+
+.mainContent {
+    padding: 2rem;
+    overflow-y: auto;
+    max-width: 100%;
+}
+
+/* ========== HEADER CON GRADIENTE ========== */
+.contentHeader {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-lg);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.headerLeft {
+    flex: 1;
+}
+
+.pageTitle {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pageSubtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.headerActions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* ========== BUSCADOR ========== */
+.searchBox {
+    position: relative;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.searchInput {
+    padding: 0.875rem 1rem 0.875rem 7rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    min-width: 300px;
+    box-shadow: var(--shadow-sm);
+}
+
+.searchInput:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+/* ========== BOTONES HEADER ========== */
+.btnPrimary {
+    background: white;
+    color: var(--accent);
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ========== STATS GRID ========== */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.statCard {
+    background: var(--bg-white);
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.statCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+}
+
+.statCard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.statPending::before { background: var(--status-pending); }
+.statProcess::before { background: var(--status-process); }
+.statCompleted::before { background: var(--status-completed); }
+.statRevenue::before { background: #ff391e}
+
+.statIcon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.statPending .statIcon { background: rgba(245, 158, 11, 0.15); }
+.statProcess .statIcon { background: rgba(14, 106, 255, 0.15); }
+.statCompleted .statIcon { background: rgba(16, 185, 129, 0.15); }
+.statRevenue .statIcon { background: rgba(255, 18, 18, 0.15); }
+
+.statContent {
+    flex: 1;
+}
+
+.statContent h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.statContent p {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.statTrend {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+/* ========== FILTERS BAR ========== */
+.filtersBar {
+    background: var(--bg-white);
+    padding: 1.25rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 160px;
+}
+
+.filterLabel {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.filterSelect {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--gray-300);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: var(--bg-white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filterSelect:focus { 
+    border-color: var(--accent); 
+    outline: none;
+}
+
+.btnExport {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--accent);
+    background: var(--bg-white);
+    color: var(--accent);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btnExport:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* ========== DATA TABLE CONTAINER ========== */
+.dataTableContainer {
+    background: var(--bg-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.tableHeader {
+    padding: 1.5rem 2rem;
+    border-bottom: 2px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tableTitle {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tableActions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btnView {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--gray-300);
+    background: var(--bg-white);
+    color: var(--text-secondary);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.btnView:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ========== VISTA DESKTOP (TABLA) ========== */
+.desktopView {
+    display: block;
+}
+
+.mobileView {
+    display: none;
+}
+
+.tableWrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.dataTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dataTable thead { 
+    background: var(--gray-50);
+}
+
+.dataTable th {
+    padding: 1rem;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+.dataTable td {
+    padding: 1rem;
+    border-top: 1px solid var(--gray-200);
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.tableRow {
+    transition: background 0.2s ease;
+}
+
+.tableRow:hover {
+    background: rgba(74, 155, 142, 0.05);
+}
+
+.idCell { 
+    font-weight: 700; 
+    color: var(--accent); 
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+
+.clienteCell {
+    min-width: 180px;
+}
+
+.clienteInfo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.horaCell { 
+    font-weight: 600; 
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.statusBadge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.statusBadge.pendiente {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--status-pending);
+    border: 2px solid var(--status-pending);
+}
+
+.statusBadge.en_proceso {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--status-process);
+    border: 2px solid var(--status-process);
+}
+
+.statusBadge.finalizado {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--status-completed);
+    border: 2px solid var(--status-completed);
+}
+
+.statusBadge.cancelado {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--status-cancelled);
+    border: 2px solid var(--status-cancelled);
+}
+
+/* ========== ACTION BUTTONS ========== */
+.actionButtons { 
+    display: flex; 
+    gap: 0.4rem;
+    justify-content: flex-start;
+}
+
+.btnAction {
+    padding: 0.5rem 0.7rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.btnAction.btnView {
+    background: rgba(74, 155, 142, 0.1);
+    color: var(--accent);
+}
+.btnAction.btnView:hover { 
+    background: var(--accent); 
+    color: white; 
+    border-color: var(--accent);
+}
+
+.btnAction.btnEdit {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--status-process);
+}
+.btnAction.btnEdit:hover { 
+    background: var(--status-process); 
+    color: white; 
+    border-color: var(--status-process);
+}
+
+.btnAction.btnDelete {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--status-cancelled);
+}
+.btnAction.btnDelete:hover { 
+    background: var(--status-cancelled); 
+    color: white; 
+    border-color: var(--status-cancelled);
+}
+
+/* ========== VISTA MOBILE (CARDS) ========== */
+.turnoCard {
+    background: var(--bg-white);
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.turnoCard:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--gray-100);
+}
+
+.cardHeaderLeft {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.cardInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.cardCliente {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.cardId {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.cardBody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.cardDetail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cardLabel {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.cardValue {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    text-align: right;
+}
+
+.cardFooter {
+    display: flex;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--gray-100);
+}
+
+.cardFooter .btnAction {
+    flex: 1;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ========== PAGINATION ========== */
+.pagination {
+    padding: 1.5rem 2rem;
+    border-top: 2px solid var(--gray-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: var(--gray-50);
+}
+
+.paginationInfo {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.paginationButtons { 
+    display: flex; 
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pageBtn {
+    padding: 0.6rem 0.9rem;
+    border: 2px solid var(--gray-300);
+    background: var(--bg-white);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    min-width: 42px;
+    font-size: 0.9rem;
+}
+
+.pageBtn:hover:not(:disabled) { 
+    background: var(--gray-50); 
+    border-color: var(--accent); 
+    color: var(--accent); 
+}
+
+.pageBtn.active { 
+    background: var(--accent); 
+    color: white; 
+    border-color: var(--accent); 
+}
+
+.pageBtn:disabled { 
+    opacity: 0.4; 
+    cursor: not-allowed; 
+}
+
+/* ============================================
+   MODAL DE CAMBIO DE ESTADO
+   ============================================ */
+
+/* Modal Overlay */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Modal Content */
+.modalContent {
+    background: white;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Modal Header */
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modalTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.modalClose {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #9ca3af;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.modalClose:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+/* Modal Body */
+.modalBody {
+    padding: 24px;
+}
+
+.turnoInfo {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+
+.turnoInfo p {
+    margin: 8px 0;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+.turnoInfo strong {
+    color: #1f2937;
+    font-weight: 600;
+    margin-right: 8px;
+}
+
+/* Estados Grid */
+.estadosGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.estadoBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: white;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.estadoBtn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.estadoBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.estadoIcon {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.estadoTexto {
+    font-size: 0.95rem;
+}
+
+/* Estados específicos */
+.estadoPendiente {
+    border-color: #fbbf24;
+    color: #92400e;
+}
+
+.estadoPendiente:not(:disabled):hover {
+    background: #fef3c7;
+}
+
+.estadoProceso {
+    border-color: #3b82f6;
+    color: #1e40af;
+}
+
+.estadoProceso:not(:disabled):hover {
+    background: #dbeafe;
+}
+
+.estadoFinalizado {
+    border-color: #10b981;
+    color: #065f46;
+}
+
+.estadoFinalizado:not(:disabled):hover {
+    background: #d1fae5;
+}
+
+.estadoCancelado {
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.estadoCancelado:not(:disabled):hover {
+    background: #fee2e2;
+}
+
+/* Modal Footer */
+.modalFooter {
+    padding: 20px 24px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btnCancelar {
+    padding: 10px 24px;
+    background: #f3f4f6;
+    color: #4b5563;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.btnCancelar:hover {
+    background: #e5e7eb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .estadosGrid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modalContent {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .modalHeader {
+        padding: 20px;
+    }
+    
+    .modalTitle {
+        font-size: 1.25rem;
+    }
+    
+    .modalBody {
+        padding: 20px;
+    }
+    
+    .estadoBtn {
+        padding: 20px;
+    }
+    
+    .estadoIcon {
+        font-size: 2rem;
+    }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+    .adminLayout { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .contentHeader { 
+        flex-direction: column; 
+        align-items: flex-start; 
+    }
+    
+    .headerActions { 
+        width: 100%; 
+        flex-direction: column; 
+    }
+    
+    .searchInput { 
+        width: 100%; 
+        min-width: unset; 
+    }
+    
+    .btnPrimary { 
+        width: 100%; 
+        justify-content: center; 
+    }
+
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .mainContent { 
+        padding: 1rem; 
+    }
+    
+    .contentHeader { 
+        padding: 1.5rem; 
+    }
+    
+    .pageTitle { 
+        font-size: 1.5rem; 
+    }
+    
+    .statsGrid { 
+        grid-template-columns: 1fr; 
+    }
+    
+    .filtersBar { 
+        flex-direction: column; 
+        align-items: stretch; 
+    }
+    
+    .filterGroup { 
+        min-width: 100%; 
+    }
+    
+    .btnExport { 
+        width: 100%; 
+    }
+
+    .tableHeader {
+        padding: 1rem;
+    }
+
+    .tableTitle {
+        font-size: 1.1rem;
+    }
+
+    .tableActions {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .tableActions .btnView {
+        flex: 1;
+        text-align: center;
+    }
+
+    /* CAMBIAR A VISTA DE CARDS EN MOBILE */
+    .desktopView {
+        display: none;
+    }
+
+    .mobileView {
+        display: block;
+        padding: 1rem;
+    }
+
+    .pagination { 
+        flex-direction: column; 
+        align-items: stretch;
+        padding: 1rem;
+    }
+    
+    .paginationButtons { 
+        justify-content: center; 
+    }
+}
+
+@media (max-width: 480px) {
+    .statCard {
+        padding: 1.25rem;
+    }
+
+    .statContent h3 { 
+        font-size: 1.5rem; 
+    }
+    
+    .statIcon { 
+        width: 48px; 
+        height: 48px; 
+        font-size: 1.5rem; 
+    }
+    
+    .avatar { 
+        width: 32px; 
+        height: 32px; 
+        font-size: 0.85rem; 
+    }
+    
+    .pageBtn { 
+        padding: 0.5rem 0.7rem; 
+        font-size: 0.85rem; 
+        min-width: 36px; 
+    }
+
+    .cardFooter {
+        flex-direction: column;
+    }
+
+    .cardFooter .btnAction {
+        width: 100%;
+    }
+}
